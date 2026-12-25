@@ -1,21 +1,24 @@
-import { Outfit, Inter } from "next/font/google";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "remixicon/fonts/remixicon.css";
-import BootstrapClient from "@/components/BootstrapClient";
 import "./globals.css";
+import BootstrapClient from "@/components/BootstrapClient";
+import localFont from "next/font/local";
+import "remixicon/fonts/remixicon.css";
 import Navbar from "@/components/navbar/navbar";
 import SmoothScroll from "@/components/smooth-scroll/SmoothScroll";
-import NAV_LINKS from "@/constants/nav-link";
 
-const outfit = Outfit({
+const outfit = localFont({
   subsets: ["latin"],
+  src: './fonts/Outfit-Variable.ttf',
   variable: "--font-outfit",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  display: "swap"
 });
 
-const inter = Inter({
+const inter = localFont({
   subsets: ["latin"],
   variable: "--font-inter",
+  src: './fonts/Inter-Variable.ttf',
+  display: "swap"
 });
 
 export const metadata = {
@@ -54,7 +57,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "/images/og-image.png",
         width: 1200,
         height: 675,
         alt: "Rishi | Creative Developer Portfolio",
@@ -66,7 +69,7 @@ export const metadata = {
     title: "Rishi | Creative Developer",
     description:
       "Explore Rishi's portfolio, projects, technical skills, and journey as a creative developer.",
-    images: ["/og-image.png"],
+    images: ["/images/og-image.png"],
   },
 };
 
@@ -95,7 +98,7 @@ const structuredData = {
         "Frontend Development",
       ],
       sameAs: [
-        "https://github.com/RishiTheProgrammer",
+        "https://github.com/RishiSajnamm",
       ],
     },
     {
@@ -136,7 +139,7 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
-        <Navbar links={NAV_LINKS} />
+        <Navbar />
         <SmoothScroll>{children}</SmoothScroll>
         <BootstrapClient />
       </body>
